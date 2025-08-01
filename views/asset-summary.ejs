@@ -1,0 +1,29 @@
+<% layout('layout') %>
+<header class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Seluruh Aset (Rekapitulasi)</h1>
+    <p class="text-sm text-gray-600 mt-1">Rekapitulasi jumlah unit berdasarkan Kode Lokal. Klik baris untuk melihat detail.</p>
+</header>
+<main>
+    <div class="flex justify-end items-center mb-4 gap-4">
+        <a href="/assets/new-item" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 text-sm">Tambah Barang</a>
+        <a href="/assets/new-build" class="bg-green-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 text-sm">Tambah Bangunan</a>
+    </div>
+    <div class="bg-white rounded-lg shadow-md overflow-x-auto">
+        <table class="w-full text-left text-sm">
+            <thead><tr class="border-b"><th class="p-3 font-semibold">Nama Aset</th><th class="p-3 font-semibold">Kategori BMN</th><th class="p-3 font-semibold">Kode Lokal</th><th class="p-3 font-semibold text-center">Jumlah</th></tr></thead>
+            <tbody>
+                <% assets.forEach(asset => { %>
+                    <!-- PERBAIKAN: Link sekarang menggunakan asset._id yang merupakan localCode -->
+                    <tr class="border-b hover:bg-gray-100 cursor-pointer" onclick="window.location.href='/assets/detail/<%= asset._id %>'">
+                        <td class="p-3"><%= asset.title %></td>
+                        <td class="p-3"><%= asset.assetCodeInfo ? asset.assetCodeInfo.title : 'N/A' %></td>
+                        <!-- PERBAIKAN: Menampilkan asset._id yang merupakan localCode -->
+                        <td class="p-3 font-medium text-indigo-600"><%= asset._id || '-' %></td>
+                        <td class="p-3 text-center font-bold"><%= asset.count %></td>
+                    </tr>
+                <% }) %>
+                <% if (assets.length === 0) { %><tr><td colspan="4" class="text-center p-4 text-gray-500">Belum ada data aset.</td></tr><% } %>
+            </tbody>
+        </table>
+    </div>
+</main>

@@ -1,0 +1,61 @@
+<% layout('layout') %>
+<header class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Daftar Barang</h1>
+    <p class="text-sm text-gray-600 mt-1">Daftar semua unit barang bergerak yang tercatat.</p>
+</header>
+<main>
+    <form action="/assets/item" method="GET" id="filterForm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div class="md:col-span-1">
+                <div class="relative">
+                    <input type="text" name="search" placeholder="Cari judul, kategori, merk..." value="<%= searchQuery %>" class="w-full pl-4 pr-10 py-2 border border-gray-300 rounded-lg shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button type="submit" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="md:col-span-2 flex flex-col sm:flex-row items-center gap-2 w-full sm:justify-end">
+                <select name="status" id="statusSelect" class="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="Semua">Semua Status</option>
+                    <% allStatuses.forEach(status => { %>
+                        <option value="<%= status %>" <%= statusFilter === status ? 'selected' : '' %>><%= status %></option>
+                    <% }) %>
+                </select>
+                <select name="sortBy" id="sortSelect" class="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="createdAt_desc" <%= sortBy === 'createdAt_desc' ? 'selected' : '' %>>Input Terbaru</option>
+                    <option value="createdAt_asc" <%= sortBy === 'createdAt_asc' ? 'selected' : '' %>>Input Terlama</option>
+                    <option value="title_asc" <%= sortBy === 'title_asc' ? 'selected' : '' %>>Judul (A-Z)</option>
+                    <option value="title_desc" <%= sortBy === 'title_desc' ? 'selected' : '' %>>Judul (Z-A)</option>
+                    <option value="year_desc" <%= sortBy === 'year_desc' ? 'selected' : '' %>>Tahun (Terbaru)</option>
+                    <option value="year_asc" <%= sortBy === 'year_asc' ? 'selected' : '' %>>Tahun (Terlama)</option>
+                </select>
+                <a href="/assets/new-item" class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 text-sm text-center flex-shrink-0 w-full sm:w-auto">Tambah</a>
+            </div>
+        </div>
+    </form>
+
+    <div class="bg-white rounded-lg shadow-md overflow-x-auto">
+        <table class="w-full text-left text-sm">
+            <thead><tr class="border-b"><th class="p-3 font-semibold">Judul</th><th class="p-3 font-semibold">Kategori</th><th class="p-3 font-semibold">NUP</th><th class="p-3 font-semibold">Merk / Tipe</th><th class="p-3 font-semibold">Tahun</th><th class="p-3 font-semibold">Status</th><th class="p-3 font-semibold">Aksi</th></tr></thead>
+            <tbody>
+                <% assets.forEach(asset => { %>
+                    <% const colorClass = statusColors[asset.status] || 'bg-gray-100 text-gray-800'; %>
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="p-3"><%= asset.title %></td>
+                        <td class="p-3"><%= asset.assetCode ? asset.assetCode.title : 'N/A' %></td>
+                        <td class="p-3"><%= asset.nup %></td>
+                        <td class="p-3"><%= asset.merk %> / <%= asset.type %></td>
+                        <td class="p-3"><%= asset.acquisitionYear || '-' %></td>
+                        <td class="p-3"><span class="px-2 py-1 text-xs rounded-full font-semibold <%= colorClass %>"><%= asset.status %></span></td>
+                        <td class="p-3 space-x-2"><a href="/assets/<%= asset._id %>/edit" class="font-medium text-blue-600 hover:text-blue-800">Edit</a><a href="/assets/<%= asset._id %>/delete?from=item" class="font-medium text-red-600 hover:text-red-800" onclick="return confirm('Apakah Anda yakin?');">Hapus</a></td>
+                    </tr>
+                <% }) %><% if (assets.length === 0) { %><tr><td colspan="7" class="text-center p-4 text-gray-500">Data tidak ditemukan.</td></tr><% } %>
+            </tbody>
+        </table>
+    </div>
+    <!-- Pagination -->
+</main>
+<script>
+    document.getElementById('sortSelect').addEventListener('change', function() { document.getElementById('filterForm').submit(); });
+    document.getElementById('statusSelect').addEventListener('change', function() { document.getElementById('filterForm').submit(); });
+</script>

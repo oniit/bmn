@@ -1,0 +1,38 @@
+<% layout('layout') %>
+<header class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800"><%= title %></h1>
+    <p class="text-sm text-gray-600 mt-1">Daftar semua unit aset tetap yang tercatat.</p>
+</header>
+<main>
+    <div class="flex justify-end items-center mb-4">
+        <a href="/assets/new-build" class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 text-sm">Tambah Bangunan</a>
+    </div>
+    <div class="bg-white rounded-lg shadow-md overflow-x-auto">
+        <table class="w-full text-left text-sm">
+            <thead>
+                <tr class="border-b">
+                    <th class="p-3 font-semibold">Judul</th>
+                    <th class="p-3 font-semibold">Kategori</th>
+                    <th class="p-3 font-semibold">Lantai</th>
+                    <th class="p-3 font-semibold">Ukuran / Dimensi</th>
+                    <th class="p-3 font-semibold">Status</th>
+                    <th class="p-3 font-semibold">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% assets.forEach(asset => { %>
+                     <% const colorClass = statusColors[asset.status] || 'bg-gray-100 text-gray-800'; %>
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="p-3"><%= asset.title %></td>
+                        <td class="p-3"><%= asset.assetCode ? asset.assetCode.title : 'N/A' %></td>
+                        <td class="p-3"><%= asset.floor %></td>
+                        <td class="p-3"><%= asset.size %> / <%= asset.dimension %></td>
+                        <td class="p-3"><span class="px-2 py-1 text-xs rounded-full font-semibold <%= colorClass %>"><%= asset.status %></span></td>
+                        <td class="p-3 space-x-2"><a href="/assets/<%= asset._id %>/edit" class="font-medium text-blue-600 hover:text-blue-800">Edit</a></td>
+                    </tr>
+                <% }) %>
+                <% if (assets.length === 0) { %><tr><td colspan="6" class="text-center p-4 text-gray-500">Data tidak ditemukan.</td></tr><% } %>
+            </tbody>
+        </table>
+    </div>
+</main>

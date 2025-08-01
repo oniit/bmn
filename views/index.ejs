@@ -1,0 +1,21 @@
+<% layout('layout') %>
+
+<header class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800"><br>Dashboard</h1>
+    <p class="text-sm text-gray-600 mt-1">Fitur Ringkasan Sistem</p>
+</header>
+
+<main>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold text-gray-700">Ringkasan Sistem</h2>
+        <p class="mt-3 text-sm text-gray-600">Fitur ringkasan data seperti jumlah total aset, nilai aset, dan lainnya akan ditampilkan di sini pada pengembangan selanjutnya.</p>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const welcomeMessage = document.createElement('div');
+        welcomeMessage.className = 'bg-green-100 text-green-800 p-4 rounded-lg mt-6';
+        welcomeMessage.innerHTML = '<strong>Selamat datang!</strong> Anda dapat mulai mengelola aset dan kode barang melalui menu di sidebar.';
+        document.querySelector('main').prepend(welcomeMessage);
+    });
+</script>
+</main>

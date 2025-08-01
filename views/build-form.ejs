@@ -1,0 +1,66 @@
+<% layout('layout') %>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"/>
+<header class="mb-6"><h1 class="text-2xl font-bold text-gray-800"><%= title %></h1></header>
+
+<!-- PERBAIKAN LOGIKA FORM DI SINI -->
+<% if (asset._id) { %>
+    <!-- Form untuk EDIT, menggunakan metode PUT -->
+    <form action="<%= action %>?_method=PUT" method="POST" class="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto text-sm">
+<% } else { %>
+    <!-- Form untuk TAMBAH BARU, menggunakan metode POST biasa -->
+    <form action="<%= action %>" method="POST" class="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto text-sm">
+<% } %>
+    <input type="hidden" name="assetType" value="Bangunan">
+    <div class="mb-4">
+        <label for="assetCodeSelect" class="block text-xs font-medium text-gray-700 mb-1">Daftar Kode BMN</label>
+        <select name="assetCode" id="assetCodeSelect" class="w-full" required>
+            <option value="">Ketik untuk mencari...</option>
+            <% assetCodes.forEach(code => { %>
+                <option 
+                    value="<%= code._id %>" 
+                    <%= (asset.assetCode && asset.assetCode._id.toString() === code._id.toString()) ? 'selected' : '' %>
+                >
+                    <%= code.code %> - <%= code.title %>
+                </option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-4"><label for="title" class="block text-xs font-medium text-gray-700 mb-1">Judul / Nama Spesifik</label><input type="text" name="title" id="title" value="<%= asset.title || '' %>" class="w-full border-gray-300 rounded-lg shadow-sm text-sm" required></div>
+    <div class="mb-4"><label for="localCode" class="block text-xs font-medium text-gray-700 mb-1">Kode Lokal</label><input type="text" name="localCode" id="localCode" value="<%= asset.localCode || '' %>" class="w-full border-gray-300 rounded-lg shadow-sm text-sm" required></div>
+    
+    <% if (!asset._id) { %>
+        <div class="mb-4"><label for="jumlahUnit" class="block text-xs font-medium text-gray-700 mb-1">Jumlah Unit</label><input type="number" name="jumlahUnit" id="jumlahUnit" value="1" min="1" class="w-full border-gray-300 rounded-lg shadow-sm text-sm" required><p class="text-xs text-gray-500 mt-1">NUP akan dibuat otomatis.</p></div>
+    <% } else { %>
+        <div class="mb-4"><label class="block text-xs font-medium text-gray-700 mb-1">NUP</label><input type="number" value="<%= asset.nup %>" class="w-full bg-gray-100 rounded-lg" disabled><input type="hidden" name="nup" value="<%= asset.nup %>"></div>
+    <% } %>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div><label for="size" class="block text-xs font-medium text-gray-700 mb-1">Ukuran (misal: 100m²)</label><input type="text" name="size" id="size" value="<%= asset.size || '' %>" class="w-full border-gray-300 rounded-lg shadow-sm text-sm"></div>
+        <div><label for="dimension" class="block text-xs font-medium text-gray-700 mb-1">Dimensi (misal: 10m x 10m)</label><input type="text" name="dimension" id="dimension" value="<%= asset.dimension || '' %>" class="w-full border-gray-300 rounded-lg shadow-sm text-sm"></div>
+    </div>
+    <div class="mb-4"><label for="floor" class="block text-xs font-medium text-gray-700 mb-1">Lantai</label><input type="number" name="floor" id="floor" value="<%= asset.floor || '' %>" class="w-full border-gray-300 rounded-lg shadow-sm text-sm"></div>
+    
+    <% if (asset._id) { %>
+        <div class="mb-6"><label for="status" class="block text-xs font-medium text-gray-700 mb-1">Status</label>
+            <select name="status" id="status" class="w-full border-gray-300 rounded-lg shadow-sm text-sm" required>
+                <option>Tersedia</option>
+                <option>Disewa</option>
+                <option>Dipinjam</option>
+                <option>Perbaikan</option>
+                <option>Internal</option>
+            </select>
+        </div>
+    </div>
+    <% } %>
+    
+    <div class="flex justify-end space-x-4"><a href="<%= backUrl %>" class="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 text-sm">Batal</a><button type="submit" class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 text-sm">Simpan</button></div>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const assetCodeSelect = new Choices('#assetCodeSelect', {
+            searchEnabled: true,
+            itemSelectText: 'Tekan untuk memilih',
+        });
+    });
+</script>

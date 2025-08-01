@@ -1,0 +1,33 @@
+services:
+  bmn-app:
+    build: .
+    container_name: bmn-app-container
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=${MONGO_URI}
+    depends_on:
+      - mongodb-container
+
+  mongodb-container:
+    image: mongo
+    container_name: mongodb-container
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  seeder:
+    build: .
+    command: ls -la /app
+    depends_on:
+      - mongodb-container
+    environment:
+      - MONGO_URI=${MONGO_URI}
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  mongodb_data:

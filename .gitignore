@@ -1,0 +1,21 @@
+# Folder dependensi Node.js (ukurannya besar dan bisa di-install ulang)
+node_modules/
+
+# File log npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# File lingkungan yang berisi rahasia (kunci database, dll.)
+.env
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+
+# File parser Python manual
+scripts/parser.py
+
+# File test pribadi
+tests/
+
